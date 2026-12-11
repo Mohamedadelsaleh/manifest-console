@@ -1,0 +1,25 @@
+import puppeteer from "puppeteer-core";
+const base = process.env.BASE ?? "http://localhost:3102";
+const browser = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox","--disable-dev-shm-usage","--font-render-hinting=none"], headless: true });
+const page = await browser.newPage();
+await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+await page.goto(`${base}/`, { waitUntil: "networkidle2", timeout: 90000 });
+await new Promise(r => setTimeout(r, 1500));
+const m = await page.evaluate(() => {
+  const nav = document.querySelector('nav[aria-label="Sections"]');
+  const links = [...nav.querySelectorAll("a")].map(a => ({ t: a.textContent.trim(), r: Math.round(a.getBoundingClientRect().right) }));
+  return { scrollWidth: nav.scrollWidth, clientWidth: nav.clientWidth, links };
+});
+console.log(JSON.stringify(m));
+await page.screenshot({ path: "shots/fix/phone-01-overview.png", fullPage: true });
+await page.evaluate(() => { const n = document.querySelector('nav[aria-label="Sections"]'); n.scrollLeft = n.scrollWidth; });
+await new Promise(r => setTimeout(r, 600));
+await page.screenshot({ path: "shots/fix/nav-scrolled.png", clip: { x: 0, y: 0, width: 390, height: 200 } });
+const res = await fetch(`${base}/api/containers?sort=free`);
+const { containers } = await res.json();
+const held = containers.find(c => c.status === "on_hold") ?? containers[0];
+await page.goto(`${base}/containers/${encodeURIComponent(held.number)}`, { waitUntil: "networkidle2", timeout: 90000 });
+await new Promise(r => setTimeout(r, 1500));
+await page.screenshot({ path: "shots/fix/phone-05-container-detail.png", fullPage: true });
+console.log("box", held.number);
+await browser.close();

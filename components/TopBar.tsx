@@ -60,22 +60,29 @@ export function TopBar() {
         </div>
       </div>
 
-      <nav
-        aria-label="Sections"
-        className="scroll-thin flex gap-1 overflow-x-auto px-3 pb-2 md:hidden"
-      >
-        {links.map((l) => (
-          <Link
-            key={l.href}
-            href={l.href}
-            className={`focus-ring shrink-0 rounded-md px-2.5 py-1.5 text-[13px] font-semibold ${
-              isActive(l.href) ? "bg-white/10 text-white" : "text-white/55"
-            }`}
-          >
-            {l.label}
-          </Link>
-        ))}
-      </nav>
+      <div className="relative md:hidden">
+        <nav
+          aria-label="Sections"
+          className="scroll-thin flex snap-x snap-mandatory gap-1 overflow-x-auto px-3 pb-2 pr-14 [mask-image:linear-gradient(to_right,#000_0,#000_calc(100%-34px),transparent_100%)]"
+        >
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`focus-ring shrink-0 snap-start rounded-md px-2.5 py-1.5 text-[12.5px] font-semibold ${
+                isActive(l.href) ? "bg-white/10 text-white" : "text-white/55"
+              }`}
+            >
+              {l.label}
+            </Link>
+          ))}
+          <span aria-hidden className="w-6 shrink-0" />
+        </nav>
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-r from-transparent to-[var(--deck)]"
+        />
+      </div>
     </header>
   );
 }
