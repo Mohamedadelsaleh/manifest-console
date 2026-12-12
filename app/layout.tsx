@@ -20,6 +20,20 @@ const plexMono = localFont({
 });
 
 export const metadata: Metadata = {
+  openGraph: {
+    images: [
+      {
+        url: "https://manifest-console-bice.vercel.app/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Manifest voyage operations overview: boxes moving, demurrage at risk and live sea lanes",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["https://manifest-console-bice.vercel.app/og.png"],
+  },
   title: "Manifest — container and voyage operations",
   description:
     "Manifest is a container and voyage operations console: live voyages, the box manifest, free-time countdowns and the exception queue in one place.",
